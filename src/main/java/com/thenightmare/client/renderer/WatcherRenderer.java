@@ -1,6 +1,7 @@
 package com.thenightmare.client.renderer;
 
 import com.thenightmare.TheNightmare;
+import com.thenightmare.client.ClientModelLayers;
 import com.thenightmare.client.model.WatcherModel;
 import com.thenightmare.entity.WatcherEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
