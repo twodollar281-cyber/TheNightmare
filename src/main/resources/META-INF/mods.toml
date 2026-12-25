@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="thenightmare"
+version="1.0.0"
+displayName="The Nightmare"
+authors="TheNightmare Team"
+description='''
+A survival horror experience for Minecraft.
+Explore carefully. The night is not empty.
+'''
+
+[[dependencies.thenightmare]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.thenightmare]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
