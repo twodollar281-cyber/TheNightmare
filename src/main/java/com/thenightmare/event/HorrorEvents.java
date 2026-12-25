@@ -1,10 +1,10 @@
 package com.thenightmare.event;
 
 import com.thenightmare.TheNightmare;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.core.BlockPos;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -32,7 +32,7 @@ public final class HorrorEvents {
                 player.getZ() + Math.sin(radians) * distance
             );
             float pitch = 0.65F + player.getRandom().nextFloat() * 0.25F;
-            player.level().playSound(null, soundPos, SoundEvents.AMBIENT_CAVE, SoundSource.AMBIENT, 0.8F, pitch);
+            player.level().playSound(null, soundPos, SoundEvents.AMBIENT_CAVE.value(), SoundSource.AMBIENT, 0.8F, pitch);
         }
     }
 }
