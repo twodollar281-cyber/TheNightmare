@@ -31,7 +31,25 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 }
 
+// The PNG is stored as base64 text in Git so it can be committed through the
+// repository contents API. This task decodes it into the real runtime resource.
+def watcherTextureInput = file('src/main/resources/assets/thenightmare/textures/entity/watcher.png.base64')
+def watcherTextureOutput = layout.buildDirectory.file('generated/watcherResources/assets/thenightmare/textures/entity/watcher.png')
+sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/watcherResources'))
+sourceSets.main.resources.exclude('**/*.png.base64')
+
+tasks.register('generateWatcherTexture') {
+    inputs.file(watcherTextureInput)
+    outputs.file(watcherTextureOutput)
+    doLast {
+        def outputFile = watcherTextureOutput.get().asFile
+        outputFile.parentFile.mkdirs()
+        outputFile.bytes = java.util.Base64.getDecoder().decode(watcherTextureInput.getText('UTF-8').trim())
+    }
+}
+
 tasks.named('processResources', ProcessResources).configure {
+    dependsOn tasks.named('generateWatcherTexture')
     var replaceProperties = [
         minecraft_version: minecraft_version,
         forge_version: forge_version,
