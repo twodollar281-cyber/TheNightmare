@@ -19,3 +19,12 @@ The Watcher is the first creature and establishes the visual standard:
 - Slow stalking behavior and a short-range vanish when directly spotted at close range.
 
 Future creatures must not copy the Watcher's body plan, face, colors, texture layout or animations. Each one needs a separately designed visual identity.
+
+## Watcher survival encounter
+
+- Rarely spawns naturally as a hostile mob in ordinary biomes, subject to vanilla monster spawn-light checks.
+- Appears at night and stalks eligible survival players from a distance.
+- If a player spots it nearby, it teleports behind the player and vanishes briefly.
+- After being spotted twice in one encounter, it enters a short aggressive hunt and can deal melee damage.
+- Its spawn egg is available in the vanilla Spawn Eggs creative tab for testing.
+- All targeting, teleportation, and damage logic runs on the logical server for multiplayer consistency.
