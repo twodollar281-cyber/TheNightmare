@@ -9,6 +9,7 @@ import java.util.EnumSet;
 public class WatcherStalkGoal extends Goal {
     private final WatcherEntity watcher;
     private ServerPlayer prey;
+    private int attackCooldown;
 
     public WatcherStalkGoal(WatcherEntity watcher) {
         this.watcher = watcher;
@@ -36,16 +37,29 @@ public class WatcherStalkGoal extends Goal {
     @Override
     public void tick() {
         if (this.prey == null) return;
-        this.watcher.getLookControl().setLookAt(this.prey, 25.0F, 25.0F);
+        if (this.attackCooldown > 0) this.attackCooldown--;
+        this.watcher.getLookControl().setLookAt(this.prey, 30.0F, 30.0F);
         double distance = this.watcher.distanceToSqr(this.prey);
 
+        if (this.watcher.isHunting()) {
+            // The second successful disappearance turns the stalking encounter into a chase.
+            this.watcher.setAggressive(true);
+            this.watcher.getNavigation().moveTo(this.prey, 1.12D);
+            if (distance <= 3.5D * 3.5D && this.attackCooldown <= 0) {
+                this.watcher.doHurtTarget(this.prey);
+                this.attackCooldown = 22;
+            }
+            return;
+        }
+
+        this.watcher.setAggressive(false);
         if (distance > 144.0D) {
             this.watcher.getNavigation().moveTo(this.prey, 0.72D);
         } else {
             this.watcher.getNavigation().stop();
         }
 
-        // It disappears when the player catches it watching them at close range.
+        // It vanishes when the player catches it watching them at close range.
         if (distance < 100.0D && this.watcher.canVanish()
                 && this.prey.hasLineOfSight(this.watcher)) {
             this.watcher.vanishFrom(this.prey);
@@ -55,6 +69,7 @@ public class WatcherStalkGoal extends Goal {
     @Override
     public void stop() {
         this.prey = null;
+        this.watcher.setAggressive(false);
         this.watcher.getNavigation().stop();
     }
 }
