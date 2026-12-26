@@ -8,7 +8,8 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
-// Dedicated renderer: this model layer and texture belong only to the Watcher.\npublic class WatcherRenderer extends MobRenderer<WatcherEntity, WatcherModel> {
+/** Dedicated renderer and texture for the Watcher only. */
+public class WatcherRenderer extends MobRenderer<WatcherEntity, WatcherModel> {
     private static final ResourceLocation TEXTURE =
             new ResourceLocation(TheNightmare.MODID, "textures/entity/watcher.png");
 
