@@ -19,6 +19,8 @@ public final class ModItems {
 
     public static final RegistryObject<Item> WATCHER_SPAWN_EGG = ITEMS.register("watcher_spawn_egg",
             () -> new SpawnEggItem(ModEntities.WATCHER.get(), 0x17151A, 0xD9A13B, new Item.Properties()));
+    public static final RegistryObject<Item> MAW_SPAWN_EGG = ITEMS.register("maw_spawn_egg",
+            () -> new SpawnEggItem(ModEntities.MAW.get(), 0x171019, 0xA6C85A, new Item.Properties()));
 
     private ModItems() {}
 
@@ -30,6 +32,7 @@ public final class ModItems {
     public static void addSpawnEggToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(WATCHER_SPAWN_EGG);
+            event.accept(MAW_SPAWN_EGG);
         }
     }
 }
