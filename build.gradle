@@ -31,11 +31,11 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 }
 
-// The PNG is stored as base64 text in Git so it can be committed through the
-// repository contents API. This task decodes it into the real runtime resource.
 def watcherTextureInput = file('src/main/resources/assets/thenightmare/textures/entity/watcher.png.base64')
 def watcherTextureOutput = layout.buildDirectory.file('generated/watcherResources/assets/thenightmare/textures/entity/watcher.png')
+def mawTextureOutput = layout.buildDirectory.file('generated/mawResources/assets/thenightmare/textures/entity/maw.png')
 sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/watcherResources'))
+sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/mawResources'))
 sourceSets.main.resources.exclude('**/*.png.base64')
 
 tasks.register('generateWatcherTexture') {
@@ -48,8 +48,48 @@ tasks.register('generateWatcherTexture') {
     }
 }
 
+tasks.register('generateMawTexture') {
+    outputs.file(mawTextureOutput)
+    doLast {
+        def outputFile = mawTextureOutput.get().asFile
+        outputFile.parentFile.mkdirs()
+        def image = new java.awt.image.BufferedImage(64, 64, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        def graphics = image.createGraphics()
+        def random = new java.util.Random(73L)
+        graphics.color = new java.awt.Color(18, 13, 20)
+        graphics.fillRect(0, 0, 64, 64)
+        for (int y = 0; y < 64; y++) {
+            for (int x = 0; x < 64; x++) {
+                int noise = random.nextInt(25) - 12
+                int shade = Math.max(0, Math.min(255, 27 + noise))
+                image.setRGB(x, y, new java.awt.Color(shade, Math.max(0, shade - 7), Math.min(255, shade + 5)).getRGB())
+            }
+        }
+        graphics.color = new java.awt.Color(104, 88, 86)
+        for (int i = 0; i < 5; i++) {
+            int y = 9 + i * 9
+            graphics.drawLine(7, y, 28, y + (i % 2 == 0 ? 2 : -2))
+            graphics.drawLine(36, y + 1, 57, y - 1)
+        }
+        graphics.color = new java.awt.Color(3, 3, 4)
+        graphics.fillOval(11, 5, 12, 12)
+        graphics.fillOval(41, 5, 12, 12)
+        graphics.color = new java.awt.Color(170, 211, 83)
+        graphics.fillOval(15, 9, 4, 4)
+        graphics.fillOval(45, 9, 4, 4)
+        graphics.color = new java.awt.Color(4, 2, 4)
+        graphics.fillRect(22, 20, 20, 5)
+        graphics.color = new java.awt.Color(190, 174, 150)
+        for (int x = 24; x < 42; x += 4) {
+            graphics.fillPolygon([x, x + 3, x + 1] as int[], [20, 20, 25] as int[], 3)
+        }
+        graphics.dispose()
+        javax.imageio.ImageIO.write(image, 'png', outputFile)
+    }
+}
+
 tasks.named('processResources', ProcessResources).configure {
-    dependsOn tasks.named('generateWatcherTexture')
+    dependsOn tasks.named('generateWatcherTexture'), tasks.named('generateMawTexture')
     var replaceProperties = [
         minecraft_version: minecraft_version,
         forge_version: forge_version,
